@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using TodoApi.Caching;
 using TodoApi.Data;
 using TodoApi.Endpoints;
 using TodoApi.Middleware;
@@ -13,6 +14,8 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateTodoRequestValidator>
 builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<TodoDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Todos")));
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<TodoCache>();
 
 // Read and write enums by name ("InProgress") and reject raw numbers.
 builder.Services.ConfigureHttpJsonOptions(options =>
