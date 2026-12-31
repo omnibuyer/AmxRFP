@@ -1,6 +1,6 @@
 namespace TodoApi.Middleware;
 
-/// <summary>Adds the <c>AI-Agent: ClaudeCode</c> header to every response.</summary>
+/// <summary>Adds the <c>AI-Agent: ClaudeCode</c> and <c>X-Powered-By: Claude-AI-Agent</c> headers to every response.</summary>
 public class AiAgentHeaderMiddleware(RequestDelegate next)
 {
     public Task InvokeAsync(HttpContext context)
@@ -9,6 +9,7 @@ public class AiAgentHeaderMiddleware(RequestDelegate next)
         context.Response.OnStarting(() =>
         {
             context.Response.Headers["AI-Agent"] = "ClaudeCode";
+            context.Response.Headers.XPoweredBy = "Claude-AI-Agent";
             return Task.CompletedTask;
         });
 
