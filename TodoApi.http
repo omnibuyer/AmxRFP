@@ -1,0 +1,48 @@
+@host = http://localhost:5054
+
+### Create
+POST {{host}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "Write the report",
+  "description": "First draft",
+  "priority": "High",
+  "dueDate": "2027-01-15"
+}
+
+### List all
+GET {{host}}/api/todos
+
+### Filter
+GET {{host}}/api/todos?status=Pending&priority=High
+
+### Get one
+GET {{host}}/api/todos/1
+
+### Replace
+PUT {{host}}/api/todos/1
+Content-Type: application/json
+
+{
+  "title": "Write the final report",
+  "description": null,
+  "status": "InProgress",
+  "priority": "Urgent",
+  "dueDate": "2027-01-10"
+}
+
+### Change status
+PATCH {{host}}/api/todos/1/status
+Content-Type: application/json
+
+{ "status": "Completed" }
+
+### Change priority
+PATCH {{host}}/api/todos/1/priority
+Content-Type: application/json
+
+{ "priority": "Low" }
+
+### Delete
+DELETE {{host}}/api/todos/1
