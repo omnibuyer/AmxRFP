@@ -7,7 +7,7 @@ namespace TodoApi.Caching;
 public class TodoCache(IMemoryCache cache)
 {
     // Only limits staleness when something other than this process changes the database.
-    private static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(1);
+    private static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(5);
 
     private CancellationTokenSource _generation = new();
 
