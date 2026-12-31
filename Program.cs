@@ -29,7 +29,7 @@ using (var scope = app.Services.CreateScope())
     scope.ServiceProvider.GetRequiredService<TodoDbContext>().Database.EnsureCreated();
 }
 
-// Keep first so that errors and redirects from later middleware also get the header.
+// Keep first so that errors and redirects from later middleware also get the headers.
 app.UseMiddleware<AiAgentHeaderMiddleware>();
 
 if (app.Environment.IsDevelopment())
