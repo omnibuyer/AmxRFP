@@ -495,3 +495,9 @@ $RECYCLE.BIN/
 
 # Local app configuration
 appsettings.json
+
+# Terraform (commit .terraform.lock.hcl)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

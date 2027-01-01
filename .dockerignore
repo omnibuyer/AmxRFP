@@ -1,0 +1,12 @@
+# Ignore everything except what the build needs.
+*
+!Caching
+!Data
+!Endpoints
+!Middleware
+!Models
+!Validation
+!Program.cs
+!TodoApi.csproj
+!global.json
+!appsettings.Development.json
